@@ -129,7 +129,16 @@
     raf = requestAnimationFrame(frame);
   }
 
-  const variants = PALETTES.flatMap(p => [...Object.keys(EYES).map(e => svg(p, e)), svg(p, 'happy', HEART), svg(p, 'open', UKULELE)]);
+  // Фон: сердца, гибискусы и укулеле
+  const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 100 100">${body}</svg>`;
+  const heart = (fill, dark, hi) => wrap(`<path d="M50 92C8 64 2 42 8 26 15 8 40 6 50 27 60 6 85 8 92 26c6 16 0 38-42 66z" fill="${fill}" stroke="${dark}" stroke-width="3" stroke-linejoin="round"/><path d="M19 38c-1-10 5-17 13-18" fill="none" stroke="${hi}" stroke-width="6" stroke-linecap="round"/>`);
+  const flower = (fill, dark, core) => wrap([0, 72, 144, 216, 288].map(a => `<path d="M50 52C28 40 26 12 42 7q8 5 16 0c16 5 14 33-8 45z" transform="rotate(${a} 50 52)" fill="${fill}" stroke="${dark}" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 44V22" transform="rotate(${a} 50 52)" stroke="${dark}" stroke-width="1.8" stroke-linecap="round" opacity=".5"/>`).join('') + `<circle cx="50" cy="52" r="9" fill="${core}"/><path d="M50 52 68 34" stroke="#ffd84d" stroke-width="5" stroke-linecap="round"/><g fill="#ffb300"><circle cx="69" cy="33" r="3.500"/><circle cx="64" cy="32" r="2.500"/><circle cx="70" cy="39" r="2.500"/></g>`);
+  const ukulele = wrap('<g transform="rotate(-40 50 50)" stroke="#6b3d14" stroke-width="2.500" stroke-linejoin="round"><rect x="52" y="45" width="42" height="10" rx="2" fill="#8a5220"/><rect x="91" y="41" width="13" height="18" rx="4" fill="#6b3d14"/><path d="M-2 50c0-19 20-25 32-15 8 6 13 1 21 4 13 4 13 18 0 22-8 3-13-2-21 4-12 10-32 4-32-15z" fill="#eba94f"/><circle cx="37" cy="50" r="7" fill="#6b3d14"/><path d="M10 42v16" stroke-width="4"/><path d="M10 47h84M10 50h84M10 53h84" stroke="#fff6e0" stroke-width="1"/></g>');
+  const variants = [
+    heart('#4d9bff', '#1d56b8', '#cfe5ff'), heart('#ff5fa8', '#b81f68', '#ffd6e8'),
+    heart('#8cc8ff', '#2b7de9', '#fff'), heart('#ff9cc8', '#e0438a', '#fff'),
+    flower('#ff6fae', '#b3246a', '#a0134f'), flower('#5fb4ff', '#1f62c4', '#1b4a9c'), ukulele,
+  ];
   Promise.all(variants.map(load)).then(list => {
     images = list;
     start(matchMedia('(prefers-reduced-motion:reduce)').matches);
