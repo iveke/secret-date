@@ -7,25 +7,35 @@
   const sctx = settled.getContext('2d');
 
   const PALETTES = [
-    { body: '#b9a3f0', dark: '#6d55b5', belly: '#ece4ff', leaf: '#5fc9a0' }, // сиреневый
-    { body: '#ff9d8a', dark: '#c4523f', belly: '#ffe6dc', leaf: '#ffc94d' }, // коралловый
+    { hi: '#d9c9ff', body: '#a98bf0', dark: '#4b3591', belly: '#f3edff', leaf: '#5fd3a4' }, // сиреневый
+    { hi: '#ffc9bb', body: '#ff8b78', dark: '#9c3527', belly: '#fff0e8', leaf: '#ffce4f' }, // коралловый
   ];
+  const eye = (x, d) => `<ellipse cx="${x}" cy="50" rx="7" ry="8.5" fill="${d}"/><circle cx="${x + 2.5}" cy="46.5" r="2.8" fill="#fff"/><circle cx="${x - 2.5}" cy="53.5" r="1.4" fill="#fff"/>`;
+  const arc = (x, d) => `<path d="M${x - 7} 52q7-9 14 0" fill="none" stroke="${d}" stroke-width="3.2" stroke-linecap="round"/>`;
   const EYES = {
-    open: d => `<circle cx="38" cy="54" r="4.5" fill="${d}"/><circle cx="62" cy="54" r="4.5" fill="${d}"/><circle cx="39.5" cy="52.5" r="1.5" fill="#fff"/><circle cx="63.5" cy="52.5" r="1.5" fill="#fff"/>`,
-    happy: d => `<path d="M33 56q5-7 10 0M57 56q5-7 10 0" fill="none" stroke="${d}" stroke-width="3" stroke-linecap="round"/>`,
-    sleep: d => `<path d="M33 53q5 5 10 0M57 53q5 5 10 0" fill="none" stroke="${d}" stroke-width="3" stroke-linecap="round"/>`,
-    wink: d => `<circle cx="38" cy="54" r="4.5" fill="${d}"/><circle cx="39.5" cy="52.5" r="1.5" fill="#fff"/><path d="M57 55h10" stroke="${d}" stroke-width="3" stroke-linecap="round"/>`,
+    open: d => eye(36, d) + eye(64, d),
+    happy: d => arc(36, d) + arc(64, d),
+    wink: d => eye(36, d) + arc(64, d),
   };
-  const HEART = '<path d="M50 88c-13-9-13-20-5-20 3 0 5 3 5 4 0-1 2-4 5-4 8 0 8 11-5 20z" fill="#e83e78"/>';
+  const HEART = '<path d="M50 91c-15-10-15-22-6-22 3 0 6 3 6 5 0-2 3-5 6-5 9 0 9 12-6 22z" fill="#e83e78" stroke="#9d1c4b" stroke-width="1.5"/>';
+  const UKULELE = '<g transform="rotate(-24 50 80)" stroke="#6b3d14" stroke-width="2"><rect x="58" y="76.500" width="35" height="6" rx="2" fill="#8a5220"/><rect x="90" y="74" width="9" height="11" rx="2.500" fill="#6b3d14"/><path d="M28 79.500c0-10 12-13 19-8 5 3 8 1 12 2 8 2 8 11 0 13-4 1-7-1-12 2-7 4-19 1-19-9z" fill="#e8a552"/><circle cx="49" cy="79.500" r="4" fill="#6b3d14"/><path d="M34 78.500h60M34 81h60" stroke="#fff6e0" stroke-width=".7"/></g>';
 
-  const svg = (p, eyes, heart) => `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 100 100">
-    <path d="M50 24C48 12 38 6 30 9c1 10 10 15 20 15zM50 24c1-10 9-16 18-14 0 9-8 14-18 14z" fill="${p.leaf}" stroke="${p.dark}" stroke-width="2"/>
-    <ellipse cx="34" cy="91" rx="10" ry="6" fill="${p.dark}"/><ellipse cx="66" cy="91" rx="10" ry="6" fill="${p.dark}"/>
-    <path d="M50 23C68 23 76 34 80 50c4 15 9 41-14 41H34C11 91 16 65 20 50c4-16 12-27 30-27z" fill="${p.body}" stroke="${p.dark}" stroke-width="2.5"/>
-    <ellipse cx="50" cy="76" rx="19" ry="13" fill="${p.belly}"/>
-    <ellipse cx="29" cy="63" rx="5" ry="3" fill="#ff6f9c" opacity=".6"/><ellipse cx="71" cy="63" rx="5" ry="3" fill="#ff6f9c" opacity=".6"/>
-    ${EYES[eyes](p.dark)}<path d="M46 61q4 4 8 0" fill="none" stroke="${p.dark}" stroke-width="2.5" stroke-linecap="round"/>
-    ${heart ? HEART : ''}</svg>`;
+  const svg = (p, eyes, prop = '') => {
+    const arms = prop === UKULELE
+      ? `<ellipse cx="33" cy="76" rx="6" ry="5" fill="${p.body}"/><ellipse cx="76" cy="69" rx="6" ry="5" fill="${p.body}"/>`
+      : prop ? `<ellipse cx="35" cy="78" rx="7" ry="5" fill="${p.body}"/><ellipse cx="65" cy="78" rx="7" ry="5" fill="${p.body}"/>` : '';
+    const up = prop ? '' : `<ellipse cx="13" cy="56" rx="6" ry="10" transform="rotate(-38 13 56)" fill="${p.body}"/><ellipse cx="87" cy="56" rx="6" ry="10" transform="rotate(38 87 56)" fill="${p.body}"/>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 100 100"><defs><radialGradient id="g" cx=".35" cy=".25" r=".9"><stop stop-color="${p.hi}"/><stop offset=".65" stop-color="${p.body}"/></radialGradient></defs>
+    <g stroke="${p.dark}" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M50 22C47 10 37 3 28 6c1 11 11 16 22 16zM50 22c1-11 10-18 20-15 0 10-9 15-20 15z" fill="${p.leaf}"/>${up}
+      <ellipse cx="35" cy="92" rx="11" ry="6" fill="${p.body}"/><ellipse cx="65" cy="92" rx="11" ry="6" fill="${p.body}"/>
+      <path d="M50 20C70 20 79 32 83 50c4 18 5 41-17 41H34C12 91 13 68 17 50c4-18 13-30 33-30z" fill="url(#g)"/></g>
+    <ellipse cx="50" cy="78" rx="20" ry="11" fill="${p.belly}"/><ellipse cx="33" cy="31" rx="7" ry="4" transform="rotate(-35 33 31)" fill="#fff" opacity=".55"/>
+    <ellipse cx="25" cy="61" rx="5.500" ry="3.500" fill="#ff5c8f" opacity=".55"/><ellipse cx="75" cy="61" rx="5.500" ry="3.500" fill="#ff5c8f" opacity=".55"/>
+    ${EYES[eyes](p.dark)}<path d="M42 58q8 2 16 0c0 12-16 12-16 0z" fill="#7a1f3d" stroke="${p.dark}" stroke-width="2" stroke-linejoin="round"/><path d="M45.500 65q4.500-4 9 0-4.500 3.500-9 0z" fill="#ff8fa9"/>
+    ${prop}<g stroke="${p.dark}" stroke-width="2.200">${arms}</g></svg>`;
+  };
+  document.querySelector('.singer').src = 'data:image/svg+xml,' + encodeURIComponent(svg(PALETTES[1], 'happy', UKULELE));
 
   const load = src => new Promise((ok, fail) => {
     const img = new Image();
@@ -119,7 +129,7 @@
     raf = requestAnimationFrame(frame);
   }
 
-  const variants = PALETTES.flatMap(p => [...Object.keys(EYES).map(e => svg(p, e, false)), svg(p, 'happy', true)]);
+  const variants = PALETTES.flatMap(p => [...Object.keys(EYES).map(e => svg(p, e)), svg(p, 'happy', HEART), svg(p, 'open', UKULELE)]);
   Promise.all(variants.map(load)).then(list => {
     images = list;
     start(matchMedia('(prefers-reduced-motion:reduce)').matches);
