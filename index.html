@@ -18,22 +18,7 @@
 <button id="musicBtn" type="button" aria-label="Музыка" aria-pressed="false">🔇</button>
 <div class="card">
   <div class="stitch">
-    <svg viewBox="0 0 200 170" xmlns="http://w3.org">
-      <path d="M62 85 C15 65, 5 20, 30 15 C50 10, 72 45, 78 72 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>
-      <path d="M58 78 C25 62, 18 30, 33 25 C46 21, 64 48, 69 70 Z" fill="#f9a8d4"/>
-      <path d="M138 85 C185 65, 195 20, 170 15 C150 10, 128 45, 122 72 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>
-      <path d="M142 78 C175 62, 182 30, 167 25 C154 21, 136 48, 131 70 Z" fill="#f9a8d4"/>
-      <ellipse cx="100" cy="100" rx="52" ry="44" fill="#60a5fa" stroke="#1d4ed8" stroke-width="3"/>
-      <path d="M92 58 Q100 42 105 57 Q112 45 110 60" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round"/>
-      <ellipse cx="77" cy="96" rx="18" ry="21" transform="rotate(-15 77 96)" fill="#bae6fd"/>
-      <ellipse cx="123" cy="96" rx="18" ry="21" transform="rotate(15 123 96)" fill="#bae6fd"/>
-      <ellipse cx="79" cy="97" rx="12" ry="15" transform="rotate(-10 79 97)" fill="#0f172a"/>
-      <ellipse cx="121" cy="97" rx="12" ry="15" transform="rotate(10 121 97)" fill="#0f172a"/>
-      <circle cx="83" cy="91" r="4.5" fill="#fff"/><circle cx="117" cy="91" r="4.5" fill="#fff"/>
-      <ellipse cx="100" cy="108" rx="12" ry="8" fill="#1e3a8a"/>
-      <path d="M74 122 Q100 138 126 122" fill="none" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/>
-      <path d="M168 125 C168 120, 160 118, 160 124 C160 129, 168 134, 168 134 C168 134, 176 129, 176 124 C176 118, 168 120, 168 125 Z" fill="#f472b6"/>
-    </svg>
+    <img src="stitch.png" alt="Стич" width="150" height="175"><img src="angel.png" alt="Ангел" width="150" height="175">
   </div>
 
   <!-- Экран 1 -->
@@ -75,10 +60,32 @@
     <h2>Урааа! <span>Охана одобряет!</span> 🥳</h2>
     <p class="intro" style="margin-bottom:10px">Я даже не сомневался 😉 Вот наш план:</p>
     <div class="summary" id="sumBox"></div>
+    <div class="timer" id="timer" role="timer">
+      <div class="timer-title" id="timerTitle">До встречи:</div>
+      <div class="tiles" id="tiles">
+        <div><b id="tD">0</b><span id="lD">дней</span></div>
+        <div><b id="tH">0</b><span id="lH">часов</span></div>
+        <div><b id="tM">0</b><span id="lM">минут</span></div>
+        <div><b id="tS">0</b><span id="lS">секунд</span></div>
+      </div>
+    </div>
+    <div class="mail">
+      <button id="envelope" class="envelope" type="button" aria-label="Открыть письмо">
+        <span class="env-paper"></span><span class="env-front"></span><span class="env-flap"></span><span class="env-seal">💗</span>
+      </button>
+      <p class="mail-hint" id="mailHint">Тебе письмо 💌 Нажми, чтобы открыть</p>
+      <div class="letter" id="letter" hidden><span id="typed"></span><span id="rest" aria-hidden="true"></span></div>
+    </div>
     <p class="note">Сделай скриншот и скинь мне в Telegram, чтобы всё было официально! 💙🩷</p>
+    <button id="editBtn" class="btn-link" type="button">Изменить планы</button>
   </div>
 </div>
 
+<div class="player" id="player" hidden>
+  <img class="singer" alt="">
+  <i class="nt">♪</i><i class="nt">♫</i><i class="nt">♪</i>
+  <div class="screenbox"><div id="yt"></div></div>
+</div>
 <script src="critters.js"></script>
 <script src="music.js"></script>
 <script src="app.js"></script>

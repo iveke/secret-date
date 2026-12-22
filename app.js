@@ -25,15 +25,86 @@ items.forEach(el=>{
 
 toDateBtn.addEventListener('click',()=>{s2.classList.remove('active');s3.classList.add('active')});
 
+// ---------- План: сохраняется на телефоне, поэтому таймер переживает закрытие страницы ----------
+const KEY='secret-date-plan',DAY=864e5;
+const $=id=>document.getElementById(id);
+const show=s=>{[s1,s2,s3,s4].forEach(x=>x.classList.toggle('active',x===s))};
+const planTime=p=>new Date(p.date+'T'+p.time).getTime(); // местное время
+const store={
+  save(p){try{localStorage.setItem(KEY,JSON.stringify(p))}catch{}},
+  load(){
+    try{
+      const p=JSON.parse(localStorage.getItem(KEY));
+      const ok=p&&/^\d{4}-\d\d-\d\d$/.test(p.date)&&/^\d\d:\d\d$/.test(p.time)&&Array.isArray(p.picks);
+      return ok&&planTime(p)>Date.now()-DAY?p:null; // через сутки после встречи всё начинается заново
+    }catch{return null}
+  }
+};
+
+let ticker;
+const plural=(n,[one,few,many])=>{const d=n%10,h=n%100;return d===1&&h!==11?one:d>1&&d<5&&(h<12||h>14)?few:many};
+function startTimer(target){
+  clearInterval(ticker);
+  const tick=()=>{
+    const left=Math.max(0,Math.ceil((target-Date.now())/1000));
+    $('tiles').hidden=!left;
+    $('timerTitle').textContent=left?'До встречи:':'Пора! Я уже жду 💙';
+    if(!left){clearInterval(ticker);return}
+    [['D',Math.floor(left/86400),['день','дня','дней']],['H',Math.floor(left/3600)%24,['час','часа','часов']],
+     ['M',Math.floor(left/60)%60,['минута','минуты','минут']],['S',left%60,['секунда','секунды','секунд']]]
+      .forEach(([k,n,w])=>{$('t'+k).textContent=n;$('l'+k).textContent=plural(n,w)});
+  };
+  ticker=setInterval(tick,1000);tick();
+}
+
+function showPlan(p){
+  const chosen=[...items].filter((_,i)=>p.picks.includes(i)).map(el=>'• '+el.dataset.val);
+  sumBox.innerHTML='<strong>📅 Когда:</strong> '+p.date.split('-').reverse().join('.')+' в '+p.time+'<br><br><strong>🎯 Программа:</strong><br>'+(chosen.length?chosen.join('<br>'):'• Сюрприз на моё усмотрение 😉')+'<br><br><strong>👗 Дресс-код:</strong> Твоя улыбка и тёплая одежда';
+  startTimer(planTime(p));show(s4);
+}
+
+[dPick,tPick].forEach(el=>el.addEventListener('input',()=>tPick.setCustomValidity('')));
 finBtn.addEventListener('click',()=>{
-  const chosen=[];
-  items.forEach(el=>{if(el.classList.contains('checked'))chosen.push('• '+el.dataset.val)});
-  let dStr='Когда скажешь';
-  if(dPick.value){const p=dPick.value.split('-');dStr=p[2]+'.'+p[1]+'.'+p[0]}
-  const tStr=tPick.value?' в '+tPick.value:'';
-  sumBox.innerHTML='<strong>📅 Когда:</strong> '+dStr+tStr+'<br><br><strong>🎯 Программа:</strong><br>'+(chosen.length?chosen.join('<br>'):'• Сюрприз на моё усмотрение 😉')+'<br><br><strong>👗 Дресс-код:</strong> Твоя улыбка и тёплая одежда';
-  s3.classList.remove('active');s4.classList.add('active');confetti();
+  dPick.required=tPick.required=true;
+  const p={date:dPick.value,time:tPick.value.slice(0,5),picks:[...items].flatMap((el,i)=>el.classList.contains('checked')?[i]:[])};
+  tPick.setCustomValidity(p.date&&p.time&&planTime(p)<=Date.now()?'Это время уже прошло, выбери попозже 😉':'');
+  if(!dPick.reportValidity()||!tPick.reportValidity())return;
+  store.save(p);showPlan(p);confetti();
 });
+$('editBtn').addEventListener('click',()=>{clearInterval(ticker);show(s2)});
+
+const saved=store.load();
+if(saved){
+  items.forEach((el,i)=>{const on=saved.picks.includes(i);el.classList.toggle('checked',on);el.setAttribute('aria-checked',on)});
+  dPick.value=saved.date;tPick.value=saved.time;showPlan(saved);
+}
+
+// ---------- Письмо ----------
+const LETTER=`Наташ, секретная часть плана: будет один маленький сюрприз 🎁
+Какой — не скажу. Узнаешь при встрече 😉
+
+Подсказка: травоядным он не достанется. Их мы в этот день только чмырим, строго по программе 🌿😏
+
+До встречи 💙`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('envelope').addEventListener('click',()=>{
+  const env=$('envelope');
+  if(env.classList.contains('open'))return;
+  env.classList.add('open');
+  setTimeout(()=>{env.hidden=true;$('mailHint').hidden=true;$('letter').hidden=false;typeLetter()},calm?0:1500);
+});
+function typeLetter(){
+  const chars=Array.from(LETTER),t0=performance.now();
+  let skip=calm;
+  // невидимый остаток сразу занимает место, поэтому карточка не прыгает
+  const put=n=>{$('typed').textContent=chars.slice(0,n).join('');$('rest').textContent=chars.slice(n).join('')};
+  $('letter').addEventListener('click',()=>{skip=true});
+  put(0);
+  const id=setInterval(()=>{
+    const n=skip?chars.length:Math.min(chars.length,Math.floor((performance.now()-t0)/50));
+    put(n);if(n===chars.length)clearInterval(id);
+  },50);
+}
 
 function confetti(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
