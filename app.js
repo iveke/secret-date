@@ -69,7 +69,7 @@ finBtn.addEventListener('click',()=>{
   const p={date:dPick.value,time:tPick.value.slice(0,5),picks:[...items].flatMap((el,i)=>el.classList.contains('checked')?[i]:[])};
   tPick.setCustomValidity(p.date&&p.time&&planTime(p)<=Date.now()?'Это время уже прошло, выбери попозже 😉':'');
   if(!dPick.reportValidity()||!tPick.reportValidity())return;
-  store.save(p);showPlan(p);confetti();
+  store.save(p);showPlan(p);confetti();openMail();
 });
 $('editBtn').addEventListener('click',()=>{clearInterval(ticker);show(s2)});
 
@@ -87,11 +87,16 @@ const LETTER=`Наташ, секретная часть плана: будет �
 
 До встречи 💙`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mailBox=$('mailBox');
+const openMail=()=>{if(!mailBox.open)mailBox.showModal()};
+$('mailOpen').addEventListener('click',openMail);
+$('mailClose').addEventListener('click',()=>mailBox.close());
+mailBox.addEventListener('click',e=>{if(e.target===mailBox)mailBox.close()}); // нажатие мимо письма
 $('envelope').addEventListener('click',()=>{
   const env=$('envelope');
   if(env.classList.contains('open'))return;
   env.classList.add('open');
-  setTimeout(()=>{env.hidden=true;$('mailHint').hidden=true;$('letter').hidden=false;typeLetter()},calm?0:1500);
+  setTimeout(()=>{env.hidden=true;$('mailHint').hidden=true;$('letter').hidden=false;typeLetter()},calm?0:1700);
 });
 function typeLetter(){
   const chars=Array.from(LETTER),t0=performance.now();

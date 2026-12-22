@@ -42,20 +42,26 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .tiles div{background:#f4f9ff;border:2px solid #bfdbfe;border-radius:14px;padding:8px 2px}
 .tiles b{display:block;font-size:22px;font-weight:800;color:#2b7de9;font-variant-numeric:tabular-nums}
 .tiles span{font-size:11px;font-weight:600;color:#475569}
-.mail{margin:0 0 18px;padding-top:34px}
-.envelope{position:relative;display:block;width:190px;height:120px;margin:0 auto;padding:0;border-radius:10px;background:#f472b6;perspective:600px;box-shadow:0 10px 22px rgba(244,114,182,.4);animation:wiggle 2.6s ease-in-out infinite}
+#mailOpen{margin-bottom:18px}
+.mailbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:72px 16px 24px;background:rgba(15,41,66,.88);overflow:auto;color:#0f2942}
+.mailbox[open]{display:flex;flex-direction:column;align-items:center;animation:mailin .35s ease}
+.mailbox::backdrop{background:none}
+@keyframes mailin{from{opacity:0}}
+.mail-close{position:fixed;top:14px;right:14px;width:48px;height:48px;padding:0;font-size:20px;background:#fff;color:#0f2942;z-index:5}
+.envelope{--w:min(92vw,680px,96vh);position:relative;flex:none;width:var(--w);height:calc(var(--w)*.66);margin:auto auto 0;padding:0;border-radius:18px;background:#f472b6;perspective:1400px;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:drop .7s cubic-bezier(.2,1.3,.5,1),wiggle 2.8s ease-in-out 1s infinite}
 .envelope span{position:absolute}
-.env-paper{left:14px;right:14px;top:10px;height:96px;border-radius:6px;background:repeating-linear-gradient(#fffdf7 0 14px,#f6dbe6 14px 16px);z-index:1;transition:transform .7s ease .7s}
-.env-front{inset:0;border-radius:10px;background:linear-gradient(#fbcfe8,#f9a8d4);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
-.env-flap{left:0;right:0;top:0;height:74px;background:#ec4899;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:3;transition:transform .55s ease .2s,z-index 0s .5s}
-.env-seal{left:50%;top:52px;font-size:30px;line-height:1;transform:translateX(-50%);z-index:4;transition:.25s}
+.env-paper{left:6%;right:6%;top:7%;height:84%;border-radius:10px;background:repeating-linear-gradient(#fffdf7 0 26px,#f6dbe6 26px 28px);z-index:1;transition:transform .8s ease .75s}
+.env-front{inset:0;border-radius:18px;background:linear-gradient(#fbcfe8,#f9a8d4);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
+.env-flap{left:0;right:0;top:0;height:62%;border-radius:18px 18px 0 0;background:linear-gradient(#ec4899,#f472b6);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:3;transition:transform .6s ease .25s,z-index 0s .55s}
+.env-head{position:absolute;left:50%;top:58%;width:36%;transform:translate(-50%,-50%);border-radius:50%;border:5px solid #fff;box-shadow:0 8px 20px rgba(15,41,66,.35);z-index:4;transition:opacity .25s}
 .envelope.open{animation:none}
-.envelope.open .env-seal{opacity:0;transform:translateX(-50%) scale(1.8)}
+.envelope.open .env-head{opacity:0}
 .envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
-.envelope.open .env-paper{transform:translateY(-58px)}
-@keyframes wiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-4deg)}84%{transform:rotate(4deg)}92%{transform:rotate(-2deg)}}
-.mail-hint{margin-top:12px;font-size:14px;font-weight:700;color:#e85d9e}
-.letter{margin-top:-34px;padding:18px;text-align:left;white-space:pre-line;font-size:15px;line-height:1.6;font-weight:600;color:#1e3a5f;background:#fffdf7;border:2px solid #f9a8d4;border-radius:16px;animation:fade .4s ease}
+.envelope.open .env-paper{transform:translateY(-46%)}
+@keyframes drop{from{transform:translateY(-60vh) rotate(-8deg)}}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-2deg)}84%{transform:rotate(2deg)}92%{transform:rotate(-1deg)}}
+.mail-hint{margin:22px auto auto;font-size:14px;font-weight:700;color:#fff;text-align:center}
+.letter{width:min(100%,620px);margin:auto;padding:28px 24px;box-shadow:0 24px 60px rgba(0,0,0,.4);text-align:left;white-space:pre-line;font-size:15px;line-height:1.6;font-weight:600;color:#1e3a5f;background:#fffdf7;border:2px solid #f9a8d4;border-radius:16px;animation:fade .4s ease}
 #rest{visibility:hidden}
 .btn-link{margin-top:12px;padding:8px 14px;background:none;color:#2b7de9;font-size:14px;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.envelope,.letter{animation:none}.envelope span{transition:none}}
@@ -72,3 +78,72 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .singing .nt{display:block}
 @keyframes nt{from{opacity:0;transform:none}25%{opacity:1}to{opacity:0;transform:translate(14px,-60px) rotate(20deg)}}
 @media (prefers-reduced-motion:reduce){.singer,.singing .singer,.nt{animation:none}}
+/* ---------- Последние экраны: текст крупнее ---------- */
+#s3 h2,#s4 h2{font-size:27px;line-height:1.25}
+#s3 .intro,#s4 .intro{font-size:17px}
+.inputs label{font-size:16px}
+.inputs input{display:block;min-width:0;min-height:52px;font-size:18px;-webkit-appearance:none;appearance:none}
+.inputs input::-webkit-date-and-time-value{text-align:left}
+.summary{font-size:17px}
+.timer-title{font-size:18px}
+.tiles b{font-size:26px}
+.tiles span{font-size:13px}
+.mail-hint{font-size:16px}
+.letter{font-size:17.5px}
+.note{font-size:15.5px;line-height:1.5}
+.btn-link{min-height:44px;font-size:16px}
+/* ---------- Телефон ---------- */
+@media (max-width:600px){
+  body{padding:72px 12px 20px} /* место под кнопку музыки */
+  .card{padding:24px 18px;border-radius:22px}
+  .item{min-height:52px}
+}
+@media (max-width:360px){
+  .card{padding:20px 14px}
+  h1,h2{font-size:22px}
+  #s3 h2,#s4 h2{font-size:24px}
+  .btns{gap:10px}
+  .btns button{padding:14px 20px}
+  .tiles{gap:5px}
+  .tiles b{font-size:22px}
+  .tiles span{font-size:11px}
+}
+/* ---------- Планшет ---------- */
+@media (min-width:700px) and (min-height:700px){
+  .card{max-width:580px;padding:40px 44px}
+  .stitch{height:215px}
+  .stitch img{max-height:205px}
+  h1,h2{font-size:31px}
+  #s3 h2,#s4 h2{font-size:34px}
+  .intro,.subtitle,.text{font-size:18px}
+  #s3 .intro,#s4 .intro,.summary,.letter{font-size:20px}
+  .item{padding:16px 18px}
+  button{font-size:18px}
+  .inputs label{font-size:18px}
+  .inputs input{min-height:58px;font-size:20px}
+  .timer-title{font-size:21px}
+  .tiles b{font-size:34px}
+  .tiles span{font-size:15px}
+  .mail-hint,.note,.btn-link{font-size:17.5px}
+  .player{max-width:460px}
+  .screenbox{height:259px}
+}
+/* ---------- Телефон боком ---------- */
+@media (max-height:500px) and (orientation:landscape){
+  .stitch{height:115px}
+  .stitch img{max-height:110px}
+}
+/* ---------- Письмо во весь экран ---------- */
+.mail-hint{font-size:19px}
+.letter{font-size:19px}
+@media (min-width:700px) and (min-height:700px){.mail-hint,.letter{font-size:23px}.letter{padding:40px 44px}}
+@media (max-height:500px) and (orientation:landscape){.mailbox{padding-top:16px}.envelope{--w:min(80vw,100vh)}.mail-hint{margin-top:10px;font-size:16px}}
+.envelope.open~.mail-hint{visibility:hidden}
+@media (max-width:600px) and (orientation:portrait){.envelope{height:min(calc(var(--w)*1.1),58vh)}.env-head{width:46%}}
+/* ---------- Герои ---------- */
+.stitch{height:200px}
+.stitch img{max-height:200px;max-width:100%}
+.pair{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin-bottom:14px}
+.pair img{width:auto;height:auto;max-height:120px;max-width:46%}
+@media (min-width:700px) and (min-height:700px){.stitch{height:250px}.stitch img{max-height:250px}.pair img{max-height:160px}}
+@media (max-height:500px) and (orientation:landscape){.stitch{height:130px}.stitch img{max-height:130px}}

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💙</text></svg>">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <canvas id="critters" aria-hidden="true"></canvas>
@@ -18,7 +18,7 @@
 <button id="musicBtn" type="button" aria-label="Музыка" aria-pressed="false">🔇</button>
 <div class="card">
   <div class="stitch">
-    <img src="stitch.png?v=3" alt="Стич" width="150" height="175"><img src="angel.png?v=3" alt="Ангел" width="150" height="175">
+    <img src="elvis.png?v=6" alt="Стич с укулеле" width="459" height="556">
   </div>
 
   <!-- Экран 1 -->
@@ -69,25 +69,28 @@
         <div><b id="tS">0</b><span id="lS">секунд</span></div>
       </div>
     </div>
-    <div class="mail">
-      <button id="envelope" class="envelope" type="button" aria-label="Открыть письмо">
-        <span class="env-paper"></span><span class="env-front"></span><span class="env-flap"></span><span class="env-seal">💗</span>
-      </button>
-      <p class="mail-hint" id="mailHint">Тебе письмо 💌 Нажми, чтобы открыть</p>
-      <div class="letter" id="letter" hidden><span id="typed"></span><span id="rest" aria-hidden="true"></span></div>
-    </div>
+    <div class="pair"><img src="stitch.png?v=6" alt="Стич" width="380" height="448"><img src="angel.png?v=6" alt="Ангел" width="400" height="450"></div>
+    <button id="mailOpen" class="btn-main" type="button">Открыть письмо 💌</button>
     <p class="note">Сделай скриншот и скинь мне в Telegram, чтобы всё было официально! 💙🩷</p>
     <button id="editBtn" class="btn-link" type="button">Изменить планы</button>
   </div>
 </div>
 
+<dialog class="mailbox" id="mailBox" aria-label="Письмо">
+  <button id="mailClose" class="mail-close" type="button" aria-label="Закрыть">✕</button>
+  <button id="envelope" class="envelope" type="button" aria-label="Открыть конверт">
+    <span class="env-paper"></span><span class="env-front"></span><span class="env-flap"></span><img class="env-head" src="head.png?v=6" alt="">
+  </button>
+  <p class="mail-hint" id="mailHint">Тебе письмо 💌 Нажми на конверт</p>
+  <div class="letter" id="letter" hidden><span id="typed"></span><span id="rest" aria-hidden="true"></span></div>
+</dialog>
 <div class="player" id="player" hidden>
   <img class="singer" alt="">
   <i class="nt">♪</i><i class="nt">♫</i><i class="nt">♪</i>
   <div class="screenbox"><div id="yt"></div></div>
 </div>
-<script src="critters.js?v=3"></script>
-<script src="music.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="critters.js?v=6"></script>
+<script src="music.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

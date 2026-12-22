@@ -15,7 +15,7 @@
     box.hidden = false;
     window.onYouTubeIframeAPIReady = () => {
       player = new YT.Player('yt', {
-        width: '100%', height: '200', videoId: VIDEO,
+        width: '100%', height: '100%', videoId: VIDEO,
         playerVars: { autoplay: 1, playsinline: 1, loop: 1, playlist: VIDEO, rel: 0 },
         events: {
           onReady: e => { ready = true; e.target.setVolume(55); e.target.playVideo(); },
